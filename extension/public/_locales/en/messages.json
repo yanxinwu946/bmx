@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "bmx Bookmarks",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "Pull this browser's bookmarks into your local bmx library, search the library from the toolbar, bulk-delete bookmark folders and loose root bookmarks, and clear all browser bookmarks in one click.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Open bmx Bookmarks",
+    "description": "Toolbar button and shortcut title"
+  }
+}

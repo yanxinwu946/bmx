@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>统计 · bmx</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/bmx-icon-32.png">
+<script>
+(function(){try{
+  var q = new URLSearchParams(location.search).get("theme");
+  if(q === "dark" || q === "light"){ document.documentElement.dataset.theme = q; return; }
+  var m = localStorage.getItem("bmx-theme") || "system";
+  var dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/stats.css">
+</head>
+<body class="stats-page">
+
+<header class="sbar">
+  <a class="sback" href="/" title="回到书签列表">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    返回
+  </a>
+  <div class="stitle">统计<em>OVERVIEW</em></div>
+  <span class="grow"></span>
+  <span class="supd" id="upd"></span>
+  <button class="sbtn" id="refresh" title="重新取数">刷新</button>
+</header>
+
+<main class="swrap">
+  <section class="kpis" id="kpis"></section>
+
+  <div class="sgrid">
+    <section class="panel wide">
+      <h3>收录趋势<em>近 24 个月</em><span class="grow"></span><span class="sub" id="trendSub"></span></h3>
+      <div class="trend" id="trend"></div>
+    </section>
+
+    <section class="panel">
+      <h3>站点 Top<em>按书签数</em></h3>
+      <div class="bars" id="hosts"></div>
+    </section>
+
+    <section class="panel">
+      <h3>目录 Top<em>含子目录</em></h3>
+      <div class="bars" id="folders"></div>
+    </section>
+
+    <section class="panel">
+      <h3>年份<em>按收录时间</em></h3>
+      <div class="bars" id="years"></div>
+    </section>
+
+    <section class="panel">
+      <h3>来源<em>导入渠道</em></h3>
+      <div class="bars" id="sources"></div>
+    </section>
+
+    <section class="panel">
+      <h3>域名后缀<em>取末两段</em></h3>
+      <div class="bars" id="suffixes"></div>
+    </section>
+
+    <section class="panel">
+      <h3>高频重复<em>同一链接落在多个目录</em></h3>
+      <ol class="dups" id="dups"></ol>
+    </section>
+  </div>
+
+  <p class="sfoot">数据来自本地 <code id="dbpath">data/bmx.db</code>，页面不联网。</p>
+</main>
+
+<script src="/static/stats.js"></script>
+</body>
+</html>

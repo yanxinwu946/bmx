@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "bmx 书签助手",
+    "description": "扩展名称"
+  },
+  "extDesc": {
+    "message": "把当前浏览器的书签收进本机 bmx 库，在浏览器里直接搜库，并可批量删除书签文件夹、各根目录的待分类书签，支持一键清空。",
+    "description": "扩展描述"
+  },
+  "actionTitle": {
+    "message": "打开 bmx 书签助手",
+    "description": "工具栏按钮与快捷键的标题"
+  }
+}

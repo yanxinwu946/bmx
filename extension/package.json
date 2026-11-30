@@ -1,0 +1,25 @@
+{
+  "name": "bmx-extension",
+  "description": "bmx 书签助手：把浏览器书签收进本机库，在浏览器里搜库、批量删浏览器文件夹",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.7.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "@webext-core/messaging": "^4.0.2",
+    "preact": "^11.2.0"
+  }
+}
+

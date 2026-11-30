@@ -1,0 +1,6 @@
+include README.md
+include LICENSE
+include schema.sql
+include pyproject.toml
+recursive-include web *.html *.css *.js *.png
+recursive-include tests *.py

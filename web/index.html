@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bmx · 书签索引</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/bmx-icon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="brand/bmx-icon-64.png">
+  <link rel="apple-touch-icon" href="brand/bmx-icon-128.png">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        if (q === "dark" || q === "light") { document.documentElement.dataset.theme = q; return; }
+        var m = localStorage.getItem("bmx-theme") || "system";
+        var dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="rail">
+      <div class="brand"><img src="brand/bmx-lockup.png" alt="bmx"><em>LOCAL INDEX</em></div>
+      <div class="rail-scroll">
+        <button class="scope on" id="allBtn">全部书签<span class="n" id="nAll">—</span></button>
+        <div class="sec-h">分组
+          <button class="mini" id="groupNew" title="新建分组">+</button>
+        </div>
+        <div class="groups" id="groups"></div>
+        <div class="sec-h">目录 <span class="muted" id="nFolders"></span></div>
+        <ul class="tree" id="tree"></ul>
+        <div class="droptop" id="dropTop" hidden>放到最外层（脱离上级目录）</div>
+      </div>
+      <div class="rail-foot">
+        <button class="impbtn" id="importBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          导入书签
+        </button>
+        <button class="gearbtn" id="gearBtn" title="设置" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2" />
+            <path
+              d="M19.4 15a1.7 1.7 0 0 0 .34 1.86l.1.1a2 2 0 1 1-2.83 2.83l-.1-.1a1.7 1.7 0 0 0-1.86-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.15a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.86.34l-.1.1a2 2 0 1 1-2.83-2.83l.1-.1a1.7 1.7 0 0 0 .34-1.86 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.15a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.86l-.1-.1a2 2 0 1 1 2.83-2.83l.1.1a1.7 1.7 0 0 0 1.86.34H8a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.15a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.86-.34l.1-.1a2 2 0 1 1 2.83 2.83l-.1.1a1.7 1.7 0 0 0-.34 1.86V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.15a1.7 1.7 0 0 0-1.45 1z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="center">
+      <div class="toolbar">
+        <div class="searchwrap">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4.5-4.5" />
+            </svg>
+            <input id="q" placeholder="搜索标题、网址、目录" autocomplete="off" spellcheck="false">
+            <kbd id="searchKbd" title="打开命令面板">⌘K</kbd>
+          </div>
+          <button class="iconbtn" id="batchBtn" title="批量管理">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2.5" />
+              <path d="M8.5 12.2l2.4 2.4 4.6-4.8" />
+            </svg>
+          </button>
+          <a class="iconbtn" id="statsBtn" href="/stats" title="统计">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 20V10" />
+              <path d="M11 20V4" />
+              <path d="M17 20v-7" />
+              <path d="M3 20h18" />
+            </svg>
+          </a>
+          <button class="iconbtn" id="randBtn" title="随机打开一条">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M16 3h5v5" />
+              <path d="M4 20L21 3" />
+              <path d="M21 16v5h-5" />
+              <path d="M15 15l6 6" />
+              <path d="M4 4l5 5" />
+            </svg>
+          </button>
+          <button class="iconbtn" id="inspBtn" title="详情">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M14 4v16" />
+            </svg>
+          </button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="listhead">
+        <span class="count" id="count">—</span><span class="unit">条</span>
+        <span class="ms" id="ms"></span>
+        <span class="grow"></span>
+        <button class="headbtn" id="expFolder" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="M7.5 10.5L12 15l4.5-4.5" />
+            <path d="M4 17v3h16v-3" />
+          </svg>
+          导出此目录
+        </button>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <div class="batchbar" id="batchbar">
+        <span class="cnt">已选 <b id="selCount">0</b> 项</span>
+        <button class="bbtn" id="selAll">全选本页</button>
+        <span class="sp"></span>
+        <button class="bbtn" data-op="move">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 7.5V19h16" />
+            <path d="M3 7.5h6l2 2h8V4H9" />
+            <path d="M11 14h7" />
+            <path d="M15 11l3 3-3 3" />
+          </svg>
+          移动到
+        </button>
+        <button class="bbtn" data-op="copy">复制到</button>
+        <button class="bbtn" id="rmFolder" disabled>移出当前目录</button>
+        <button class="bbtn" id="expSel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="M7.5 10.5L12 15l4.5-4.5" />
+            <path d="M4 17v3h16v-3" />
+          </svg>
+          导出
+        </button>
+        <button class="bbtn danger" id="delSel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 6.5h16" />
+            <path d="M9 6.5V4h6v2.5" />
+            <path d="M6.5 6.5l.8 13h9.4l.8-13" />
+          </svg>
+          删除
+        </button>
+        <button class="bbtn" id="batchExit">取消</button>
+      </div>
+    </main>
+
+    <aside class="insp" id="insp"></aside>
+
+    <footer class="status">
+      <span id="stLeft">—</span>
+      <span class="path" id="stMid"></span>
+      <span class="grow"></span>
+      <button class="stload" id="stLoad" hidden></button>
+      <span class="keys">⌘K 命令 · / 搜索 · ↑↓ 选择 · Enter 打开</span>
+    </footer>
+  </div>
+
+  <!-- 设置 -->
+  <div class="settings" id="settings">
+    <div class="set-title"><span>设置</span><span id="verLabel"></span></div>
+    <div class="seg" id="themeSeg">
+      <button data-mode="light">浅色</button>
+      <button data-mode="dark">深色</button>
+      <button data-mode="system">跟随系统</button>
+    </div>
+    <div class="set-sep"></div>
+    <button class="set-row" id="setImport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </svg>
+      批量导入<span class="sub">HTML / JSON / ZIP</span>
+    </button>
+    <button class="set-row" id="setExport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 3v12" />
+        <path d="M7.5 10.5L12 15l4.5-4.5" />
+        <path d="M4 17v3h16v-3" />
+      </svg>
+      导出整个书签库
+    </button>
+    <button class="set-row" id="setMcp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="4" width="18" height="14" rx="2" />
+        <path d="M7 20h10" />
+      </svg>
+      AI 接入（MCP）<span class="sub">复制配置 JSON</span>
+    </button>
+    <button class="set-row" id="setExt">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M9 3v4M15 3v4" />
+        <path d="M6 7h12v6a6 6 0 0 1-12 0z" />
+        <path d="M12 19v3" />
+      </svg>
+      浏览器扩展<span class="sub">复制配对信息</span>
+    </button>
+    <div class="set-sep"></div>
+    <div class="set-note" id="setNote"><a href="https://github.com/yanxinwu946/bmx" target="_blank"
+        rel="noreferrer">github.com/yanxinwu946/bmx</a></div>
+  </div>
+
+  <!-- 分组 -->
+  <div class="overlay" id="groupModal" hidden>
+    <div class="modal">
+      <div class="mhead"><b id="gmTitle">新建分组</b><button class="x" data-close="groupModal">✕</button></div>
+      <div class="mbody">
+        <div class="msection">
+          <h4>分组名</h4>
+          <div class="pathrow"><input id="gmName" placeholder="如：网安 / 工作" autocomplete="off"></div>
+        </div>
+        <div class="msection">
+          <h4>选主文件夹<span class="sub">勾选一个目录，即包含它下面的全部子目录</span></h4>
+          <div class="gmpicked" id="gmPicked"></div>
+          <div class="pathrow"><input id="gmSearch" placeholder="搜目录，如 网安 / AI" autocomplete="off"></div>
+          <div class="gmlist" id="gmList"></div>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn danger" id="gmDelete" hidden>删除分组</button>
+        <span class="grow"></span>
+        <button class="btn" data-close="groupModal">取消</button>
+        <button class="btn primary2" id="gmSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入 -->
+  <div class="overlay" id="importModal" hidden>
+    <div class="modal">
+      <div class="mhead"><b>导入书签</b><button class="x" data-close="importModal">✕</button></div>
+      <div class="mbody">
+        <div class="msection">
+          <h4>从文件导入</h4>
+          <div class="dropzone" id="dropzone">
+            <div class="dz-t">拖入书签文件，或点击选择</div>
+          </div>
+          <input type="file" id="fileInput" accept=".html,.htm,.json,.zip" hidden>
+          <div class="pathrow">
+            <input id="pathInput" placeholder="或输入本机路径，如 E:\Downloads\bookmarks.html">
+            <button id="pathImport">从路径导入</button>
+          </div>
+        </div>
+        <div class="msection">
+          <h4>从本机浏览器导入</h4>
+          <div class="browsers" id="browsers"></div>
+        </div>
+        <div class="impstatus" id="impStatus"></div>
+      </div>
+      <div class="mfoot"><button class="btn" data-close="importModal">关闭</button></div>
+    </div>
+  </div>
+
+  <!-- 移动 / 复制 -->
+  <div class="overlay" id="moveModal" hidden>
+    <div class="modal small">
+      <div class="mhead"><b id="moveTitle">移动书签</b><button class="x" data-close="moveModal">✕</button></div>
+      <div class="mbody">
+        <div class="field">
+          <label id="moveLabel">目标目录</label>
+          <div class="combo" id="moveCombo">
+            <input id="moveInput" placeholder="点右侧 ▾ 选目录，或直接输入路径" autocomplete="off" spellcheck="false">
+            <button type="button" class="combo-btn" id="moveToggle" aria-label="选择目录" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="combo-pop" id="movePop" hidden></div>
+          <div class="quick" id="moveQuick"></div>
+        </div>
+        <div class="impstatus" id="moveHint">目录不存在时会自动创建；也可以把书签直接拖到左侧目录树上。</div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" data-close="moveModal">取消</button>
+        <button class="btn primary2" id="moveOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 删除确认 -->
+  <div class="overlay" id="delModal" hidden>
+    <div class="modal small">
+      <div class="mhead"><b>删除书签</b><button class="x" data-close="delModal">✕</button></div>
+      <div class="mbody">
+        <div class="impstatus" id="delText"></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" data-close="delModal">取消</button>
+        <button class="btn danger" id="delOk">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认 -->
+  <div class="overlay" id="askModal" hidden>
+    <div class="modal small">
+      <div class="mhead"><b id="askTitle">确认</b><button class="x" data-close="askModal">✕</button></div>
+      <div class="mbody">
+        <div class="impstatus" id="askText"></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" data-close="askModal">取消</button>
+        <button class="btn primary2" id="askOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑书签 -->
+  <div class="overlay" id="editModal" hidden>
+    <div class="modal">
+      <div class="mhead"><b>编辑书签</b><span class="eid" id="emId"></span><button class="x"
+          data-close="editModal">✕</button></div>
+      <div class="mbody">
+        <div class="field">
+          <label>标题</label>
+          <input id="emTitle" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>网址</label>
+          <input id="emUrl" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label>目录</label>
+          <textarea id="emFolders" rows="2" placeholder="每行一个完整路径，如 收藏夹栏 / 工具"></textarea>
+          <div class="impstatus">留空则取消归档，目录不存在时自动创建。</div>
+        </div>
+        <div class="field">
+          <label>描述</label>
+          <textarea id="emDesc" rows="3" placeholder="备注、用途、要点……"></textarea>
+        </div>
+        <div class="impstatus" id="emHint"></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" data-close="editModal">取消</button>
+        <button class="btn primary2" id="emSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用输入 -->
+  <div class="overlay" id="inputModal" hidden>
+    <div class="modal small">
+      <div class="mhead"><b id="inputTitle">输入</b><button class="x" data-close="inputModal">✕</button></div>
+      <div class="mbody">
+        <div class="field">
+          <label id="inputLabel">名称</label>
+          <input id="inputVal" autocomplete="off">
+        </div>
+        <div class="impstatus" id="inputHint"></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn" data-close="inputModal">取消</button>
+        <button class="btn primary2" id="inputOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 命令面板 -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-box">
+      <div class="cmdk-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4.5-4.5" />
+        </svg>
+        <input id="cmdkInput" placeholder="搜索书签，或输入命令…" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdkList"></div>
+      <div class="cmdk-foot"><span>↑↓ 选择</span><span>Enter 执行</span><span>Esc 关闭</span></div>
+    </div>
+  </div>
+
+  <div class="ctxmenu" id="ctxmenu" hidden></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+
+</html>

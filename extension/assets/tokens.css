@@ -1,0 +1,62 @@
+/* bmx 设计令牌：浅色优先，跟随系统切换；两个页面共用这一份。 */
+:root {
+  color-scheme: light;
+
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-2: #f0f4f3;
+  --ink: #0d1a17;
+  --ink-2: #3b4b47;
+  --muted: #5c6d68;
+  --faint: #7f918b;
+
+  --accent: #036977;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f1f1;
+
+  --line: #dde6e3;
+  --line-soft: #edf2f0;
+  --danger: #b4453c;
+  --danger-soft: #f8e9e7;
+
+  --shadow-1: 0 1px 2px rgb(13 26 23 / 6%), 0 6px 18px rgb(13 26 23 / 5%);
+  --focus-ring: 0 0 0 3px rgb(3 105 119 / 18%);
+
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --pad: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #0a100f;
+    --surface: #121a18;
+    --surface-2: #17201e;
+    --ink: #ecf2f0;
+    --ink-2: #bccac6;
+    --muted: #9aaba6;
+    --faint: #7b8d88;
+
+    --accent: #4db2bc;
+    --accent-ink: #06201f;
+    --accent-soft: #12292b;
+
+    --line: #243230;
+    --line-soft: #1a2422;
+    --danger: #f09b92;
+    --danger-soft: #2a1a19;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 45%);
+    --focus-ring: 0 0 0 3px rgb(77 178 188 / 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
